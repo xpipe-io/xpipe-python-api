@@ -6,6 +6,10 @@ class AuthFailedException(Exception):
     pass
 
 
+class UnsupportedVersionException(Exception):
+    pass
+
+
 error_code_map = {
     200: "Ok.",
     400: "Bad Request.",

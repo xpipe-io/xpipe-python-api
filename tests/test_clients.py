@@ -180,7 +180,7 @@ def test_store_toggle(sync_local_client: Client):
     sync_local_client.store_remove(conn_uuid)
 
 
-async def test_sync_store_toggle(async_local_client: AsyncClient):
+async def test_async_store_toggle(async_local_client: AsyncClient):
     local_conn = (await async_local_client.store_query(stores="local machine"))[0]
     conn_data = {"type": "customService", "remotePort": 65535, "localPort": 65535, "host": local_conn, "serviceProtocolType" : {
         "type" : "http",
@@ -255,16 +255,16 @@ async def test_async_shell_stop(async_local_client: AsyncClient):
 def test_shell_exec(sync_local_client: Client):
     local_store = sync_local_client.store_query(stores="local machine")[0]
     sync_local_client.shell_start(local_store)
-    retval = sync_local_client.shell_exec(local_store, "echo hello world")
-    assert retval == {'exitCode': 0, "stdout": "hello world", "stderr": ""}
+    retval = sync_local_client.shell_exec(local_store, "echo hello-world")
+    assert retval == {'exitCode': 0, "stdout": "hello-world", "stderr": ""}
     sync_local_client.shell_stop(local_store)
 
 
 async def test_async_shell_exec(async_local_client: AsyncClient):
     local_store = (await async_local_client.store_query(stores="local machine"))[0]
     await async_local_client.shell_start(local_store)
-    retval = await async_local_client.shell_exec(local_store, "echo hello world")
-    assert retval == {'exitCode': 0, "stdout": "hello world", "stderr": ""}
+    retval = await async_local_client.shell_exec(local_store, "echo hello-world")
+    assert retval == {'exitCode': 0, "stdout": "hello-world", "stderr": ""}
     await async_local_client.shell_stop(local_store)
 
 
@@ -308,14 +308,14 @@ def test_fs_script(sync_local_client: Client):
     store = sync_local_client.store_query(stores="local machine")[0]
     system_info = sync_local_client.shell_start(store)
     if system_info["osType"] == "Windows":
-        script = "echo hello world"
+        script = "echo hello-world"
     else:
-        script = "echo hello world"
+        script = "echo hello-world"
     blob = sync_local_client.fs_blob(script)
     script_path = sync_local_client.fs_script(store, blob)
     try:
         output = sync_local_client.shell_exec(store, f'"{script_path}"')
-        assert output["stdout"].strip() == "hello world"
+        assert output["stdout"].strip() == "hello-world"
         sync_local_client.shell_stop(store)
     finally:
         Path(script_path).unlink(missing_ok=True)
@@ -325,14 +325,14 @@ async def test_async_fs_script(async_local_client: AsyncClient):
     store = (await async_local_client.store_query(stores="local machine"))[0]
     system_info = await async_local_client.shell_start(store)
     if system_info["osType"] == "Windows":
-        script = "echo hello world"
+        script = "echo hello-world"
     else:
-        script = "echo hello world"
+        script = "echo hello-world"
     blob = await async_local_client.fs_blob(script)
     script_path = await async_local_client.fs_script(store, blob)
     try:
         output = await async_local_client.shell_exec(store, f'"{script_path}"')
-        assert output["stdout"].strip() == "hello world"
+        assert output["stdout"].strip() == "hello-world"
         await async_local_client.shell_stop(store)
     finally:
         Path(script_path).unlink(missing_ok=True)

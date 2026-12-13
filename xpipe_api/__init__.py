@@ -1,2 +1,2 @@
 from .clients import Client, AsyncClient
-from .exceptions import AuthFailedException, NoTokenFoundException
+from .exceptions import AuthFailedException, NoTokenFoundException, UnsupportedVersionException
